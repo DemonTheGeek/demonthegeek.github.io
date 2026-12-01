@@ -1,0 +1,159 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+html {
+    width: 100%;
+    height: 100%;
+    overscroll-behavior: none;
+}
+:root {
+    --c1: rgb(255,255,255);
+    --c2: rgb(0,0,0);
+    --c2-clear: rgba(0,0,0,0.875);
+    --c3: rgb(0,255,224);
+    --c3-dark: rgb(0,128,112);
+    --c3-darker: rgb(0,64,56);
+    --c3-pale: rgb(128,255,240);
+    --c3-paler: rgb(192,255,248);
+    --c3-washed: rgb(64,128,120);
+}
+
+body {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: var(--c3-darker);
+    background-image: linear-gradient(
+        to right, 
+        var(--c2), 
+        var(--c3-pale) 40%, 
+        var(--c1) 45%, 
+        var(--c1) 55%, 
+        var(--c3-pale) 60%, 
+        var(--c2)
+        );
+    color: var(--c1);
+    font-family: 
+        "Microsoft GothicNeo Light", "Microsoft GothicNeo", 
+        "Apple SD Gothic Neo Light", "Apple SD Gothic Neo",
+        "Segoe UI Light", "Segoe UI", 
+        "Century Gothic", 
+        sans-serif;
+}
+
+header {
+    z-index: 101;
+    width: 100%;
+    height: min-content;
+    position: sticky;
+    top: 0;
+    margin-bottom: 16px;
+    background-color: var(--c2);
+    text-align: center;
+    font-size: 3em;
+    font-weight: bolder;
+}
+
+nav {
+    width: 100%;
+    height: min-content;
+    padding: 0px max(calc((100vw - 768px) / 2), 32px);
+    display: flex;
+    justify-content: space-evenly;
+    background-color: var(--c2);
+    border-top: 1px solid var(--c3);
+    border-bottom: 1px solid var(--c3);
+    overflow: auto;
+    scrollbar-width: none;
+}
+a.navbar:link, a.navbar:visited, a.navbar:hover, a.navbar:active {
+    flex-grow: 1;
+    padding: 4px 8px;
+    text-align: center;
+    font-size: 1rem;
+    font-weight: normal;
+    color: var(--c1);
+    text-decoration: none;
+    transition: background-color 0.25s linear;
+}
+a.navbar:hover {
+    background-color: var(--c3-darker);
+    transition: background-color 0.25s linear;
+}
+
+section {
+    width: min(calc(100% - 64px), 768px);
+    height: auto;
+    margin: 0px 32px 16px;
+    padding: 16px 16px 0px;
+    background-color: var(--c2-clear);
+    backdrop-filter: saturate(0);
+    border: 1px solid var(--c3);
+}
+
+footer {
+    z-index: 100;
+    width: 100%;
+    height: fit-content;
+    position: sticky;
+    top: 100vh;
+    padding: 16px;
+    background-color: var(--c2);
+    border-top: 1px solid var(--c3);
+    text-align: center;
+    font-size: 0.5em;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    margin-bottom: 16px;
+    padding: 0px 16px;
+    border-bottom: 1px solid var(--c3);
+    word-wrap: break-word;
+    hyphens: auto;
+}
+p {
+    margin-bottom: 16px;
+    padding: 16px;
+    background-color: var(--c2);
+    line-height: 1.5;
+    word-wrap: break-word;
+    hyphens: auto;
+}
+p + p {
+    margin-top: -24px;
+    padding-top: 0px;
+}
+
+a:link {color: var(--c3); text-decoration: none;}
+a:visited {color: var(--c3-darker); text-decoration: none;}
+a:hover {color: var(--c3-paler); text-decoration: underline;}
+a:active {color: var(--c1); text-decoration: underline;}
+
+::selection {background: var(--c3-washed);}
+
+
+/*
+.background {
+    display: none;
+    z-index: -1;
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: rgb(0,128,112);
+    background-image: url('turquoise_sky_cropped.jpg');
+    background-size: cover;
+    background-position-x: center;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    opacity: 0.125;
+    filter: saturate(0);
+}
+::-webkit-scrollbar {
+    width: 0;
+    height: 0;
+}
+*/
