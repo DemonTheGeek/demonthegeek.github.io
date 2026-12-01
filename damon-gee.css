@@ -38,8 +38,8 @@ body {
         );
     color: var(--c1);
     font-family: 
-        "Microsoft GothicNeo Light", "Microsoft GothicNeo", 
-        "Apple SD Gothic Neo Light", "Apple SD Gothic Neo",
+        /*"Microsoft GothicNeo Light", "Microsoft GothicNeo", 
+        "Apple SD Gothic Neo Light", "Apple SD Gothic Neo",*/
         "Segoe UI Light", "Segoe UI", 
         "Century Gothic", 
         sans-serif;
