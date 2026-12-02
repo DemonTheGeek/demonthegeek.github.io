@@ -42,7 +42,7 @@ body {
         "Apple SD Gothic Neo Light", "Apple SD Gothic Neo", 
         "Segoe UI Light", "Segoe UI", 
         "Century Gothic", */
-    font-weight: 200;
+    font-weight: 300;
 }
 
 header {
@@ -55,7 +55,7 @@ header {
     background-color: var(--c2);
     text-align: center;
     font-size: 3em;
-    font-weight: 300;
+    font-weight: 200;
 }
 
 nav {
@@ -70,7 +70,7 @@ nav {
     overflow: auto;
     scrollbar-width: none;
     font-size: 1rem;
-    font-weight: 200;
+    font-weight: 300;
 }
 a.navbar:link, a.navbar:visited, a.navbar:hover, a.navbar:active {
     flex-grow: 1;
@@ -116,7 +116,7 @@ h1, h2, h3, h4, h5, h6 {
     border-bottom: 1px solid var(--c3);
     word-wrap: break-word;
     hyphens: auto;
-    font-weight: 400;
+    font-weight: 500;
 }
 p {
     margin-bottom: 16px;
