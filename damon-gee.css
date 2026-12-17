@@ -167,6 +167,23 @@ a:active {color: var(--c1); text-decoration: underline;}
 @font-face {font-family: "HK Grotesk"; font-style: normal; font-weight: 900; src: url(./HKGrotesk/HKGrotesk-Black.woff2);}
 @font-face {font-family: "HK Grotesk"; font-style: italic; font-weight: 900; src: url(./HKGrotesk/HKGrotesk-BlackItalic.woff2);}
 
+/*
+.responsive-container {
+    width: 100%;
+    height: fit-content;
+    display: grid;
+    grid-template-columns: 1f;
+}
+.responsive-item {
+    width: 100%;
+    height: fit-content;
+}
+@media screen and (min-width: 576px) {
+    .responsive-container {
+        grid-template-columns: 1f 1f;
+    }
+}
+*/
 /*linear-gradient(to right, var(--c2), var(--c3-pale) 40%, var(--c1) 45%, var(--c1) 55%, var(--c3-pale) 60%, var(--c2));*/
 /*
 .background {
