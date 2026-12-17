@@ -11,14 +11,14 @@ html {
 :root {
     --c1: rgb(255,255,255);
     --c2: rgb(0,0,0);
-    --c2-clear: rgba(0,0,0,0.875);
+    --c2-clear: rgba(0,0,0,0.5);
     --c3: rgb(0,255,224);
     --c3-dark: rgb(0,128,112);
     --c3-darker: rgb(0,64,56);
     --c3-pale: rgb(128,255,240);
     --c3-paler: rgb(192,255,248);
     --c3-washed: rgb(64,128,120);
-    --body-width: 800px;
+    --body-width: 1024px;
 }
 
 body {
@@ -31,29 +31,22 @@ body {
     background-image: linear-gradient(
         to right, 
         var(--c2), 
-        var(--c3-pale) 40%, 
-        var(--c1) 45%, 
-        var(--c1) 55%, 
-        var(--c3-pale) 60%, 
+        var(--c3-darker), 
         var(--c2)
         );
     color: var(--c1);
     font-family: "HK Grotesk", sans-serif;
-        /*"Microsoft GothicNeo Light", "Microsoft GothicNeo", 
-        "Apple SD Gothic Neo Light", "Apple SD Gothic Neo", 
-        "Segoe UI Light", "Segoe UI", 
-        "Century Gothic", */
     font-weight: 300;
 }
 
 header {
-    z-index: 101;
+    z-index: 100;
     width: 100%;
     height: min-content;
     position: sticky;
     top: 0;
-    margin-bottom: 16px;
     background-color: var(--c2);
+    border-bottom: 1px solid var(--c3);
     text-align: center;
     font-size: 3em;
     font-weight: 200;
@@ -67,7 +60,6 @@ nav {
     justify-content: space-evenly;
     background-color: var(--c2);
     border-top: 1px solid var(--c3);
-    border-bottom: 1px solid var(--c3);
     overflow: auto;
     scrollbar-width: none;
     font-size: 1rem;
@@ -82,7 +74,7 @@ a.navbar:link, a.navbar:visited, a.navbar:hover, a.navbar:active {
     transition: background-color 0.25s linear;
 }
 a.navbar:hover {
-    background-color: var(--c3-darker);
+    background-color: var(--c3-dark);
     transition: background-color 0.25s linear;
 }
 nav a.current {
@@ -92,11 +84,18 @@ nav a.current {
 section {
     width: min(calc(100% - 64px), var(--body-width));
     height: auto;
-    margin: 0px 32px 16px;
-    padding: 16px 16px 0px;
+    padding: 32px 16px;
     background-color: var(--c2-clear);
     backdrop-filter: saturate(0);
-    border: 1px solid var(--c3);
+}
+section + section {
+    padding-top: 0;
+}
+section *:first-child {
+    margin-top: 0;
+}
+section *:last-child {
+    margin-bottom: 0;
 }
 
 footer {
@@ -112,30 +111,34 @@ footer {
 }
 
 h1, h2, h3, h4, h5, h6 {
-    margin-bottom: 16px;
     padding: 0px 16px;
     border-bottom: 1px solid var(--c3);
     word-wrap: break-word;
-    hyphens: auto;
-    font-weight: 400;
+    font-weight: 300;
 }
-p {
-    margin-bottom: 16px;
+h1, h2, h3 {
+    margin-top: 16px;
+}
+p, ul {
     padding: 16px;
     background-color: var(--c2);
-    line-height: 1.5;
+    line-height: 1.25;
     word-wrap: break-word;
-    hyphens: auto;
+    font-weight: 300;
 }
-p + p {
-    margin-top: -24px;
+ul {
+    padding-left: 32px;
+    list-style-type: square;
+}
+p + p, ul + p, p + ul, ul + ul {
     padding-top: 0px;
 }
 
 img {
     width: 100%;
     height: auto;
-    margin-bottom: 16px;
+    display: block;
+    object-fit: contain;
 }
 
 a:link {color: var(--c3); text-decoration: none;}
@@ -145,79 +148,26 @@ a:active {color: var(--c1); text-decoration: underline;}
 
 ::selection {background: var(--c3-washed);}
 
-@font-face {
-    font-family: "HK Grotesk"; src: url(./HKGrotesk/HKGrotesk-Thin.woff2);
-    font-style: normal; font-weight: 100;
-}
-@font-face {
-    font-family: "HK Grotesk"; src: url(./HKGrotesk/HKGrotesk-ThinItalic.woff2);
-    font-style: italic; font-weight: 100;
-}
-@font-face {
-    font-family: "HK Grotesk"; src: url(./HKGrotesk/HKGrotesk-ExtraLight.woff2);
-    font-style: normal; font-weight: 200;
-}
-@font-face {
-    font-family: "HK Grotesk"; src: url(./HKGrotesk/HKGrotesk-ExtraLightItalic.woff2);
-    font-style: italic; font-weight: 200;
-}
-@font-face {
-    font-family: "HK Grotesk"; src: url(./HKGrotesk/HKGrotesk-Light.woff2);
-    font-style: normal; font-weight: 300;
-}
-@font-face {
-    font-family: "HK Grotesk"; src: url(./HKGrotesk/HKGrotesk-LightItalic.woff2);
-    font-style: italic; font-weight: 300;
-}
-@font-face {
-    font-family: "HK Grotesk"; src: url(./HKGrotesk/HKGrotesk-Regular.woff2);
-    font-style: normal; font-weight: 400;
-}
-@font-face {
-    font-family: "HK Grotesk"; src: url(./HKGrotesk/HKGrotesk-Italic.woff2);
-    font-style: italic; font-weight: 400;
-}
-@font-face {
-    font-family: "HK Grotesk"; src: url(./HKGrotesk/HKGrotesk-Medium.woff2);
-    font-style: normal; font-weight: 500;
-}
-@font-face {
-    font-family: "HK Grotesk"; src: url(./HKGrotesk/HKGrotesk-MediumItalic.woff2);
-    font-style: italic; font-weight: 500;
-}
-@font-face {
-    font-family: "HK Grotesk"; src: url(./HKGrotesk/HKGrotesk-SemiBold.woff2);
-    font-style: normal; font-weight: 600;
-}
-@font-face {
-    font-family: "HK Grotesk"; src: url(./HKGrotesk/HKGrotesk-SemiBoldItalic.woff2);
-    font-style: italic; font-weight: 600;
-}
-@font-face {
-    font-family: "HK Grotesk"; src: url(./HKGrotesk/HKGrotesk-Bold.woff2);
-    font-style: normal; font-weight: 700;
-}
-@font-face {
-    font-family: "HK Grotesk"; src: url(./HKGrotesk/HKGrotesk-BoldItalic.woff2);
-    font-style: italic; font-weight: 700;
-}
-@font-face {
-    font-family: "HK Grotesk"; src: url(./HKGrotesk/HKGrotesk-ExtraBold.woff2);
-    font-style: normal; font-weight: 800;
-}
-@font-face {
-    font-family: "HK Grotesk"; src: url(./HKGrotesk/HKGrotesk-ExtraBoldItalic.woff2);
-    font-style: italic; font-weight: 800;
-}
-@font-face {
-    font-family: "HK Grotesk"; src: url(./HKGrotesk/HKGrotesk-Black.woff2);
-    font-style: normal; font-weight: 900;
-}
-@font-face {
-    font-family: "HK Grotesk"; src: url(./HKGrotesk/HKGrotesk-BlackItalic.woff2);
-    font-style: italic; font-weight: 900;
-}
+@font-face {font-family: "HK Grotesk"; font-style: normal; font-weight: 100; src: url(./HKGrotesk/HKGrotesk-Thin.woff2);}
+@font-face {font-family: "HK Grotesk"; font-style: italic; font-weight: 100; src: url(./HKGrotesk/HKGrotesk-ThinItalic.woff2);}
+@font-face {font-family: "HK Grotesk"; font-style: normal; font-weight: 200; src: url(./HKGrotesk/HKGrotesk-ExtraLight.woff2);}
+@font-face {font-family: "HK Grotesk"; font-style: italic; font-weight: 200; src: url(./HKGrotesk/HKGrotesk-ExtraLightItalic.woff2);}
+@font-face {font-family: "HK Grotesk"; font-style: normal; font-weight: 300; src: url(./HKGrotesk/HKGrotesk-Light.woff2);}
+@font-face {font-family: "HK Grotesk"; font-style: italic; font-weight: 300; src: url(./HKGrotesk/HKGrotesk-LightItalic.woff2);}
+@font-face {font-family: "HK Grotesk"; font-style: normal; font-weight: 400; src: url(./HKGrotesk/HKGrotesk-Regular.woff2);}
+@font-face {font-family: "HK Grotesk"; font-style: italic; font-weight: 400; src: url(./HKGrotesk/HKGrotesk-Italic.woff2);}
+@font-face {font-family: "HK Grotesk"; font-style: normal; font-weight: 500; src: url(./HKGrotesk/HKGrotesk-Medium.woff2);}
+@font-face {font-family: "HK Grotesk"; font-style: italic; font-weight: 500; src: url(./HKGrotesk/HKGrotesk-MediumItalic.woff2);}
+@font-face {font-family: "HK Grotesk"; font-style: normal; font-weight: 600; src: url(./HKGrotesk/HKGrotesk-SemiBold.woff2);}
+@font-face {font-family: "HK Grotesk"; font-style: italic; font-weight: 600; src: url(./HKGrotesk/HKGrotesk-SemiBoldItalic.woff2);}
+@font-face {font-family: "HK Grotesk"; font-style: normal; font-weight: 700; src: url(./HKGrotesk/HKGrotesk-Bold.woff2);}
+@font-face {font-family: "HK Grotesk"; font-style: italic; font-weight: 700; src: url(./HKGrotesk/HKGrotesk-BoldItalic.woff2);}
+@font-face {font-family: "HK Grotesk"; font-style: normal; font-weight: 800; src: url(./HKGrotesk/HKGrotesk-ExtraBold.woff2);}
+@font-face {font-family: "HK Grotesk"; font-style: italic; font-weight: 800; src: url(./HKGrotesk/HKGrotesk-ExtraBoldItalic.woff2);}
+@font-face {font-family: "HK Grotesk"; font-style: normal; font-weight: 900; src: url(./HKGrotesk/HKGrotesk-Black.woff2);}
+@font-face {font-family: "HK Grotesk"; font-style: italic; font-weight: 900; src: url(./HKGrotesk/HKGrotesk-BlackItalic.woff2);}
 
+/*linear-gradient(to right, var(--c2), var(--c3-pale) 40%, var(--c1) 45%, var(--c1) 55%, var(--c3-pale) 60%, var(--c2));*/
 /*
 .background {
     display: none;
